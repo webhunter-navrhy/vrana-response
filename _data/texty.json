@@ -85,7 +85,7 @@
       {
        "k": "benefit.cislo2_text",
        "label": "Popis čísla 2",
-       "t": "okruhů bezpečnosti v ročním programu"
+       "t": "témat bezpečnosti v ročním programu"
       },
       {
        "k": "benefit.foto",
@@ -226,7 +226,7 @@
     },
     {
      "nazev": "Roční program",
-     "popis": "Okruhy a ceny programů upravíte v částech Roční program a Kurzy a ceny.",
+     "popis": "Témata jednotlivých měsíců upravíte v části Roční program.",
      "pole": [
       {
        "k": "rocni.stitek",
@@ -242,13 +242,18 @@
       {
        "k": "rocni.text",
        "label": "Text vedle nadpisu",
-       "t": "Úroveň Experience pro firmy. Pravidelný kurz drží dovednosti v kondici: vyberte BE READY nebo BE SAFE a sestavte si plán z 12 okruhů bezpečnosti. Výběr pak propíšeme do poptávky.",
+       "t": "Samostatný produkt pro vybrané týmy: pravidelné bezpečnostní vzdělávání v ročním plánu. Každý měsíc jedno téma, školení trvá zhruba 4 hodiny pro skupinu až 25 lidí. Vyberte měsíc začátku a plán propíšeme do poptávky.",
        "typ": "dlouhy"
+      },
+      {
+       "k": "rocni.cena",
+       "label": "Cena ročního programu",
+       "t": "cenu pošleme na poptání"
       },
       {
        "k": "rocni.detail",
        "label": "Rozbalovací odkaz pod plánovačem",
-       "t": "Co obsahuje každý z 12 okruhů"
+       "t": "Témata všech 12 měsíců"
       }
      ]
     },

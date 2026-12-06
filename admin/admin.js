@@ -356,7 +356,7 @@ function validate() {
     if (!String(v.nazev || '').trim()) return 'Kurzy a ceny: každá skupina musí mít název.';
     (v.urovne || []).forEach((u) => { u.body = clean(u.body); });
     if ((v.urovne || []).some((u) => !String(u.nazev || '').trim())) return `Kurzy a ceny → ${v.nazev}: každá úroveň musí mít název.`;
-    if (v.experience) { v.experience.pozn = typeof v.experience.pozn === 'string' ? v.experience.pozn : v.experience.pozn; if ((v.experience.programy || []).some((p) => !String(p.nazev || '').trim())) return 'Kurzy a ceny → roční programy: každý program musí mít název.'; }
+    if (v.provozovny) { if ((v.provozovny.programy || []).some((p) => !String(p.nazev || '').trim())) return 'Kurzy a ceny → školení na provozovnách: každý program musí mít název.'; if ((v.provozovny.pripady || []).some((p) => !String(p.nazev || '').trim())) return 'Kurzy a ceny → školení na provozovnách: každý vzorový případ musí mít název.'; }
     if ((v.kombinace || []).some((k) => !String(k.nazev || '').trim())) return `Kurzy a ceny → ${v.nazev}: každá kombinace musí mít název.`;
     if (v.kurz) { v.kurz.body = clean(v.kurz.body); if ((v.kurz.ceny || []).some((c) => !String(c.nazev || '').trim())) return `Kurzy a ceny → ${v.nazev}: každá cena musí mít popis.`; }
   }
@@ -438,28 +438,39 @@ function vKurzy(arg) {
           fStrList(u.body = u.body || [], 'Co obsahuje (odrážky)', { add: 'Přidat odrážku' })),
       })));
   }
-  if (v.experience) {
-    const e = v.experience;
-    parts.push(card('Roční programy', 'Velká karta s ročními programy (pod úrovněmi).',
-      row2(fText(e, 'uroven', 'Označení'), fText(e, 'nazev', 'Název')),
-      fText(e, 'popis', 'Popis', { multi: true, rows: 3 }),
-      H3('Programy'),
-      fList(e.programy, {
-        title: (p) => p.nazev, sub: (p) => [p.tempo, p.cena].filter(Boolean).join(' · '), addLabel: 'Přidat program',
-        make: () => ({ nazev: '', tempo: '', slozeni: '', cena: '', zajem: '' }),
-        body: (p, el, refresh) => el.append(
-          fText(p, 'nazev', 'Název programu', { on: () => { p.zajem = 'Roční školení ' + p.nazev; refresh(); } }),
-          row2(fText(p, 'tempo', 'Tempo (např. 6 setkání za rok)', { on: refresh }), fText(p, 'cena', 'Cena', { on: refresh })),
-          fText(p, 'slozeni', 'Složení', { multi: true, rows: 2 })),
-      }),
-      fText(e, 'pozn', 'Poznámka pod programy', { multi: true, rows: 2 })));
-  }
   if (v.kombinace) {
-    parts.push(card('Výhodné kombinace', 'Balíčky více úrovní se slevou.',
+    parts.push(card('Výhodné kombinace', 'Karta vpravo vedle úrovní. Nadpis a text karty upravíte v Textech (Kurzy).',
       fList(v.kombinace, {
         title: (k) => k.nazev, sub: (k) => [k.cena, k.uspora].filter(Boolean).join(' · '), addLabel: 'Přidat kombinaci',
         make: () => ({ nazev: '', cena: '', uspora: '' }),
-        body: (k, el, refresh) => el.append(fText(k, 'nazev', 'Název', { on: refresh }), row2(fText(k, 'cena', 'Cena', { on: refresh }), fText(k, 'uspora', 'Úspora (např. ušetříte 3 800 Kč)', { on: refresh }))),
+        body: (k, el, refresh) => el.append(fText(k, 'nazev', 'Název', { on: refresh }), row2(fText(k, 'cena', 'Cena', { on: refresh }), fText(k, 'uspora', 'Úspora (např. ušetříte 15 000 Kč)', { on: refresh }))),
+      })));
+  }
+  if (v.provozovny) {
+    const e = v.provozovny;
+    e.programy = e.programy || []; e.pripady = e.pripady || [];
+    parts.push(card('Školení na provozovnách', 'Široká karta pod úrovněmi: programy BE READY / BE SAFE a vzorové případy.',
+      row2(fText(e, 'uroven', 'Označení (malý text nad názvem)'), fText(e, 'nazev', 'Název')),
+      fText(e, 'pro', 'Pro koho', { multi: true, rows: 3 }),
+      fText(e, 'popis', 'Popis', { multi: true, rows: 3 }),
+      H3('Programy'),
+      fList(e.programy, {
+        title: (p) => p.nazev, sub: (p) => p.tempo, addLabel: 'Přidat program',
+        make: () => ({ nazev: '', tempo: '', popis: '', zajem: '' }),
+        body: (p, el, refresh) => el.append(
+          fText(p, 'nazev', 'Název programu', { on: () => { p.zajem = 'Školení na provozovnách · ' + p.nazev; refresh(); } }),
+          fText(p, 'tempo', 'Rozsah (např. 1× za rok na každé pobočce · 6 hodin)', { on: refresh }),
+          fText(p, 'popis', 'Popis', { multi: true, rows: 2 })),
+      }),
+      fText(e, 'pozn', 'Poznámka k cenám', { multi: true, rows: 2 }),
+      H3('Vzorové případy'),
+      fList(e.pripady, {
+        title: (p) => p.nazev, sub: (p) => [p.popis, p.cena].filter(Boolean).join(' · '), addLabel: 'Přidat případ',
+        make: () => ({ nazev: '', popis: '', puvodni: '', cena: '', na_osobu: '' }),
+        body: (p, el, refresh) => el.append(
+          row2(fText(p, 'nazev', 'Název', { on: refresh }), fText(p, 'popis', 'Rozsah (např. 10 prodejen po 20 zaměstnancích)', { on: refresh })),
+          row2(fText(p, 'puvodni', 'Původní cena (přeškrtnutá, nepovinné)'), fText(p, 'cena', 'Cena', { on: refresh })),
+          fText(p, 'na_osobu', 'Cena na osobu (text)')),
       })));
   }
   if (v.kurz) {
@@ -484,7 +495,7 @@ function vKurzy(arg) {
 /* ---------------------------------------------------------------- roční program */
 const MES = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];
 function vOkruhy() {
-  view('Roční program', 'Dvanáct témat ročního programu (jedno na každý měsíc / setkání).',
+  view('Roční program', 'Dvanáct témat ročního programu: jedno téma na každý měsíc (školení cca 4 hodiny). Cenu a texty sekce upravíte v Textech.',
     ...S.D.okruhy.map((o, i) => card(`${i + 1}. ${MES[i] || ''}`.trim(), null, fText(o, 'nazev', 'Téma'), fText(o, 'popis', 'Popis', { multi: true, rows: 2 }))));
 }
 

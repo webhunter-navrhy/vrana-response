@@ -117,46 +117,64 @@
           </div>
         </article>
         {% endfor %}
-        {% set e = v.experience %}
-        <article class="balicek balicek-hlavni">
-          <div class="balicek-deska">
-            <span class="balicek-kod">{{ e.kod }}</span>
-            <p class="deska-heslo">BE READY.<br><span>BE SAFE.</span></p>
-          </div>
+        <article class="balicek balicek-hlavni balicek-komb">
           <div class="balicek-telo">
-            <p class="balicek-uroven">{{ e.uroven }}</p>
-            <h3>{{ e.nazev }}</h3>
-            <p>{{ e.popis }}</p>
-            <div class="rocni-programy">
-              {% for r in e.programy %}
-              <a class="rp" href="#rocni-program" data-zajem="{{ r.zajem }}" data-rezim-cil="{{ 6 if loop.first else 12 }}">
-                <span class="rp-hlava"><b>{{ r.nazev }}</b><span class="rp-cena">{{ r.cena|replace(' Kč', '&nbsp;Kč')|safe }}</span></span>
-                <span class="rp-tempo">{{ r.tempo }}</span>
-                <span class="rp-slozeni">{{ r.slozeni }}</span>
-              </a>
+            <p class="balicek-uroven">1 + 2</p>
+            <h3>{{ T("kurzy.komb_nadpis") }}</h3>
+            <p>{{ T("kurzy.komb_text") }}</p>
+            <div class="komb-seznam">
+              {% for k in v.kombinace %}
+              <div class="komb-polozka">
+                <p class="komb-nazev">{{ k.nazev }}</p>
+                <p class="cena">{{ k.cena|replace(' Kč', '&nbsp;Kč')|safe }}</p>
+                <p class="kombinace-uspora">{{ k.uspora|replace(' Kč', '&nbsp;Kč')|safe }}</p>
+                <a class="tl tl-mini tl-tmave" href="#poptavka" data-zajem="Firmy · {{ k.nazev }}"><span>Poptat</span><i aria-hidden="true"></i></a>
+              </div>
               {% endfor %}
-            </div>
-            <p class="balicek-pozn">{{ e.pozn }}</p>
-            <div class="balicek-pata">
-              <a class="tl tl-mini tl-tmave" href="#rocni-program"><span>Sestavit roční plán</span><i aria-hidden="true"></i></a>
             </div>
           </div>
         </article>
       </div>
-      <div class="kombinace">
-        <div class="kombinace-hlava">
-          <p class="kombinace-nadpis">{{ T("kurzy.komb_nadpis") }}</p>
-          <p>{{ T("kurzy.komb_text") }}</p>
+      {% set e = v.provozovny %}
+      <article class="provozovny">
+        <div class="balicek-deska">
+          <span class="balicek-kod">{{ e.kod }}</span>
+          <p class="deska-heslo">BE READY.<br><span>BE SAFE.</span></p>
         </div>
-        {% for k in v.kombinace %}
-        <div class="kombinace-polozka">
-          <p class="kombinace-nazev">{{ k.nazev }}</p>
-          <p class="cena">{{ k.cena|replace(' Kč', '&nbsp;Kč')|safe }}</p>
-          <p class="kombinace-uspora">{{ k.uspora|replace(' Kč', '&nbsp;Kč')|safe }}</p>
-          <a class="tl tl-mini tl-tmave" href="#poptavka" data-zajem="Firmy · {{ k.nazev }}"><span>Poptat</span><i aria-hidden="true"></i></a>
+        <div class="provozovny-telo">
+          <div class="provozovny-uvod">
+            <p class="balicek-uroven">{{ e.uroven }}</p>
+            <h3>{{ e.nazev }}</h3>
+            <p class="provozovny-pro">{{ e.pro }}</p>
+            <p>{{ e.popis }}</p>
+          </div>
+          <div class="rocni-programy">
+            {% for r in e.programy %}
+            <a class="rp" href="#poptavka" data-zajem="{{ r.zajem }}">
+              <span class="rp-hlava"><b>{{ r.nazev }}</b></span>
+              <span class="rp-tempo">{{ r.tempo }}</span>
+              <span class="rp-slozeni">{{ r.popis }}</span>
+            </a>
+            {% endfor %}
+          </div>
+          {% if e.pripady %}
+          <div class="pripady">
+            {% for c in e.pripady %}
+            <div class="pripad">
+              <p class="pripad-n">{{ c.nazev }}</p>
+              <p class="pripad-p">{{ c.popis }}</p>
+              <p class="pripad-cena">{% if c.puvodni %}<s>{{ c.puvodni|replace(' Kč', '&nbsp;Kč')|safe }}</s> {% endif %}<b>{{ c.cena|replace(' Kč', '&nbsp;Kč')|safe }}</b></p>
+              {% if c.na_osobu %}<p class="pripad-os">{{ c.na_osobu }}</p>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+          <div class="balicek-pata">
+            <p class="balicek-pozn">{{ e.pozn }}</p>
+            <a class="tl tl-mini tl-tmave" href="#poptavka" data-zajem="{{ e.programy[0].zajem }}"><span>Poptat školení</span><i aria-hidden="true"></i></a>
+          </div>
         </div>
-        {% endfor %}
-      </div>
+      </article>
       {% else %}
       {% set k = v.kurz %}
       <article class="kurz-jeden">
@@ -198,12 +216,11 @@
 
     <div class="planovac" data-planovac>
       <div class="plan-ovladani">
-        <div class="prepinac" role="radiogroup" aria-label="Tempo ročního programu">
-          {% set pr = data.balicky.varianty[0].experience.programy %}
-          {% for x in [(pr[1], 12, 'každý měsíc'), (pr[0], 6, 'ob měsíc')] %}
-          <button type="button" role="radio" aria-checked="{{ 'true' if x[1] == 12 else 'false' }}" data-rezim="{{ x[1] }}" data-nazev="{{ x[0].nazev }}" data-cena="{{ x[0].cena }}" data-slozeni="{{ x[0].slozeni }}" data-zajem="{{ x[0].zajem }}"><b>{{ x[0].nazev }} · {{ x[2] }}</b><span>{{ x[1] }} kurzů za rok · {{ x[0].cena|replace(' ', '&nbsp;')|safe }}</span></button>
-          {% endfor %}
-        </div>
+        <ul class="plan-fakta">
+          <li><b>12</b> školení za rok</li>
+          <li><b>cca 4 h</b> každé školení</li>
+          <li><b>až 25</b> lidí ve skupině</li>
+        </ul>
         <label class="plan-start">Začátek programu
           <select data-start>
             {% for m in ['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'] %}<option value="{{ loop.index0 }}">{{ m }}</option>{% endfor %}
@@ -211,30 +228,22 @@
         </label>
       </div>
 
-      <div class="plan-telo">
-        <ol class="plan-mesice" data-mesice aria-live="polite"></ol>
-        <aside class="plan-okruhy">
-          <p class="plan-napoveda" data-napoveda>Každý měsíc jeden okruh, všech 12 za rok.</p>
-          <ul class="okruhy" data-okruhy>
-            {% for o in data.okruhy %}
-            <li><button type="button" class="okruh" data-c="{{ o.c }}" aria-pressed="true"><span class="okruh-c">{{ '%02d'|format(o.c) }}</span><span class="okruh-n">{{ o.nazev }}</span></button></li>
-            {% endfor %}
-          </ul>
-        </aside>
-      </div>
+      <ol class="plan-mesice" data-mesice aria-live="polite"></ol>
 
       <div class="plan-pata">
-        <p class="plan-souhrn" data-souhrn>{{ pr[1].nazev }} · 12 kurzů · {{ pr[1].cena|replace(' ', '&nbsp;')|safe }}</p>
-        <a class="tl" href="#poptavka" data-poptat-plan><span>Poptat tento plán</span><i aria-hidden="true"></i></a>
+        <p class="plan-souhrn" data-souhrn><em>Roční program</em> · 12 školení · {{ T("rocni.cena") }}</p>
+        <a class="tl" href="#poptavka" data-poptat-plan data-zajem-plan="Roční program (12 školení)"><span>Poptat tento plán</span><i aria-hidden="true"></i></a>
       </div>
     </div>
 
+    {% if data.okruhy|selectattr('popis')|list %}
     <details class="okruhy-detail">
       <summary>{{ T("rocni.detail") }}</summary>
       <ol>
         {% for o in data.okruhy %}<li><b>{{ o.nazev }}</b><p>{{ o.popis }}</p></li>{% endfor %}
       </ol>
     </details>
+    {% endif %}
   </div>
   <script type="application/json" id="okruhy-data">{{ data.okruhy|tojson }}</script>
 </section>

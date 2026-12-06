@@ -1,62 +1,62 @@
 [
  {
   "c": 1,
-  "nazev": "Situační povědomí na vlastním pracovišti",
-  "popis": "Prohlídka kanceláří a okolí, možnosti odchodu, dostupná pomoc. Rozhodování nad konkrétní hrozbou."
+  "nazev": "Základy situační pozornosti, prevence krizových situací",
+  "popis": ""
  },
  {
   "c": 2,
-  "nazev": "Rozhodování, když situace není jasná",
-  "popis": "Práce s neúplnými informacemi. Co je skutečnost, co domněnka a kdy musím změnit původní rozhodnutí."
+  "nazev": "Rozpoznání varovných signálů, techniky deeskalace nebezpečí",
+  "popis": ""
  },
  {
   "c": 3,
-  "nazev": "Varovné chování a včasné předání obavy",
-  "popis": "Konkrétní výroky, změny a souvislosti. Jak obavu zaznamenat a předat, kdy přivolat okamžitou pomoc."
+  "nazev": "Základy krizové komunikace, přivolání pomoci, rozdělení rolí v týmu",
+  "popis": ""
  },
  {
   "c": 4,
-  "nazev": "Základy deeskalační komunikace",
-  "popis": "Naslouchání, hlas, formulace, hranice a rozpoznání okamžiku, kdy další rozhovor není bezpečný."
+  "nazev": "První minuty krizové situace do příjezdu a po příjezdu Policie, kooperace se složkami a seznámení s prioritami PČR a ZZS na místě",
+  "popis": ""
  },
  {
   "c": 5,
-  "nazev": "Bezpečné ukončení kontaktu a pomoc kolegů",
-  "popis": "Týmový nácvik: kdo komunikuje, kdo přivolává pomoc a kdo pomáhá ostatním odejít."
+  "nazev": "Základy sebeobrany, použití pepřového spreje, svítilny a předmětů v okolí, edukace o předmětech „every day carry“",
+  "popis": ""
  },
  {
   "c": 6,
-  "nazev": "Zastavení masivního krvácení",
-  "popis": "Praktický nácvik přímého tlaku, tamponády vhodné rány a turniketu."
+  "nazev": "Principy uteč – schovej se – bojuj, barikádování",
+  "popis": ""
  },
  {
   "c": 7,
-  "nazev": "Pepřový sprej a svítilna v praxi",
-  "popis": "Manipulace s inertním sprejem, rozhodování o použití, dostupnost prostředku a jeho limity. Orientace se svítilnou."
+  "nazev": "Řešení fyzického napadení, vyhrožování, hrozba nožem, zbraní a dalšími předměty",
+  "popis": ""
  },
  {
   "c": 8,
-  "nazev": "Násilný útok a volba reakce",
-  "popis": "Utíkej–Schovej se–Bojuj podle konkrétních podmínek. Několik navazujících rozhodnutí při měnící se situaci."
+  "nazev": "Základy první pomoci, použití turniketu a tlakového obvazu, zastavení krvácení, vyhodnocení situace, předávání informací IZS",
+  "popis": ""
  },
  {
   "c": 9,
-  "nazev": "Ukrytí a barikádování",
-  "popis": "Praktické prověření postupu ve schválené místnosti podle konkrétních dveří a vybavení."
+  "nazev": "Základy bezpečnosti na veřejném prostranství",
+  "popis": ""
  },
  {
   "c": 10,
-  "nazev": "Předávání informací při incidentu",
-  "popis": "Interní varování, jasné úkoly, ověření porozumění a simulovaná komunikace s IZS."
+  "nazev": "Základy bezpečnosti v MHD, v restauraci, kavárně, na parkovišti a dalších místech",
+  "popis": ""
  },
  {
   "c": 11,
-  "nazev": "Osobní bezpečnost mimo pracoviště",
-  "popis": "Použití naučených postupů v MHD, restauraci nebo při cestě k autu."
+  "nazev": "Vlivy omamných látek a jejich projevy na lidském chování, vyhodnocování rizika",
+  "popis": ""
  },
  {
   "c": 12,
-  "nazev": "Závěrečný týmový scénář",
-  "popis": "Propojení vybraných dovedností, rozbor a opakování problematické části."
+  "nazev": "Shrnutí dosažených znalostí a dovedností v praktickém nácviku vybraných situací",
+  "popis": ""
  }
 ]

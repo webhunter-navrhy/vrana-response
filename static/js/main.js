@@ -26,118 +26,47 @@
     a.addEventListener('click', function () { zaskrtni(a.getAttribute('data-zajem')); });
   });
 
-  /* ---------- plánovač ročního programu ---------- */
+  /* ---------- roční program: 12 témat od zvoleného měsíce ---------- */
   var p = $('[data-planovac]');
   var dataEl = $('#okruhy-data');
   if (p && dataEl) {
     var okruhy = JSON.parse(dataEl.textContent);
     var MESICE = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
-    var rezim = 12;
-    var vybrane6 = [1, 2, 3, 4, 5, 6];
-    var elMesice = $('[data-mesice]', p), elNap = $('[data-napoveda]', p), elSouhrn = $('[data-souhrn]', p);
-    var elStart = $('[data-start]', p);
-    var tlRezim = $$('[data-rezim]', p), tlOkruh = $$('.okruh', p);
-    var podle = function (c) { return okruhy.filter(function (o) { return o.c === c; })[0]; };
+    var elMesice = $('[data-mesice]', p), elStart = $('[data-start]', p);
     var dvojmistne = function (n) { return (n < 10 ? '0' : '') + n; };
 
     var plan = function () {
       var start = parseInt(elStart.value, 10) || 0;
       var vysl = [];
-      var serazene = vybrane6.slice().sort(function (a, b) { return a - b; });
-      for (var i = 0; i < 12; i++) {
-        var m = (start + i) % 12;
-        if (rezim === 12) vysl.push({ m: m, kurz: i + 1, typ: (i === 0 || i === 6) ? 'Starter' : 'Advanced', o: okruhy[i] });
-        else if (i % 2 === 0) vysl.push({ m: m, kurz: i / 2 + 1, typ: (i / 2) % 2 === 0 ? 'Starter' : 'Advanced', o: serazene[i / 2] ? podle(serazene[i / 2]) : null });
-        else vysl.push({ m: m, volno: true });
-      }
+      for (var i = 0; i < 12; i++) vysl.push({ m: (start + i) % 12, kurz: i + 1, o: okruhy[i] });
       return vysl;
     };
 
     var vykresli = function () {
-      p.setAttribute('data-rezim', String(rezim));
-      tlRezim.forEach(function (b) { b.setAttribute('aria-checked', b.getAttribute('data-rezim') === String(rezim) ? 'true' : 'false'); });
-      tlOkruh.forEach(function (b) {
-        var c = parseInt(b.getAttribute('data-c'), 10);
-        b.setAttribute('aria-pressed', rezim === 12 || vybrane6.indexOf(c) > -1 ? 'true' : 'false');
-        if (rezim === 12) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
-      });
       elMesice.textContent = '';
       plan().forEach(function (x, idx) {
         var li = document.createElement('li');
-        li.className = 'mesic' + (x.volno ? ' mesic-volno' : (x.o ? '' : ' mesic-prazdny'));
+        li.className = 'mesic' + (x.o ? '' : ' mesic-prazdny');
         li.style.animationDelay = (idx * 25) + 'ms';
-        var hlava = '<span class="mesic-m">' + MESICE[x.m] + '<small>' + (x.volno ? 'bez kurzu' : x.kurz + '. kurz · ' + x.typ) + '</small></span>';
-        if (x.volno) li.innerHTML = hlava + '<span class="mesic-n">Volný měsíc</span>';
-        else if (x.o) li.innerHTML = hlava + '<span class="mesic-n">' + x.o.nazev + '</span><span class="mesic-c">' + dvojmistne(x.o.c) + '</span>';
-        else li.innerHTML = hlava + '<span class="mesic-n">Vyberte okruh v seznamu</span>';
+        var m = document.createElement('span'); m.className = 'mesic-m'; m.textContent = MESICE[x.m];
+        var sm = document.createElement('small'); sm.textContent = x.kurz + '. školení · cca 4 h'; m.appendChild(sm);
+        var n = document.createElement('span'); n.className = 'mesic-n'; n.textContent = x.o ? x.o.nazev : 'Téma doplníme';
+        li.appendChild(m); li.appendChild(n);
+        if (x.o) { var c = document.createElement('span'); c.className = 'mesic-c'; c.textContent = dvojmistne(x.o.c); li.appendChild(c); }
         elMesice.appendChild(li);
       });
-      elNap.classList.remove('varovani');
-      if (rezim === 12) {
-        elNap.textContent = 'Každý měsíc jeden okruh, všech 12 za rok.';
-        souhrn(12);
-      } else {
-        var zbyva = 6 - vybrane6.length;
-        elNap.textContent = zbyva > 0
-          ? 'Vyberte ještě ' + zbyva + (zbyva === 1 ? ' okruh.' : (zbyva < 5 ? ' okruhy.' : ' okruhů.'))
-          : 'Vybráno 6 okruhů z 12. Kliknutím je můžete vyměnit.';
-        souhrn(6);
-      }
     };
-
-    function program(r) {
-      var b = tlRezim.filter(function (x) { return x.getAttribute('data-rezim') === String(r); })[0];
-      return { nazev: b.getAttribute('data-nazev'), cena: b.getAttribute('data-cena'), slozeni: b.getAttribute('data-slozeni'), zajem: b.getAttribute('data-zajem') };
-    }
-    function souhrn(r) {
-      var pg = program(r), em = document.createElement('em');
-      em.textContent = pg.nazev;
-      elSouhrn.textContent = '';
-      elSouhrn.appendChild(em);
-      elSouhrn.appendChild(document.createTextNode(' · ' + r + ' kurzů · ' + pg.cena.replace(/ /g, '\u00a0')));
-    }
-
-    tlRezim.forEach(function (b) {
-      b.addEventListener('click', function () { rezim = parseInt(b.getAttribute('data-rezim'), 10); vykresli(); });
-      b.addEventListener('keydown', function (e) {
-        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
-        e.preventDefault();
-        var dalsi = tlRezim[(tlRezim.indexOf(b) + 1) % tlRezim.length];
-        dalsi.focus(); dalsi.click();
-      });
-    });
-    tlOkruh.forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (rezim === 12) {
-          elNap.textContent = 'Při kurzu každý měsíc projdete všech 12 okruhů. Šest si vyberete u BE READY (ob měsíc).';
-          elNap.classList.add('varovani');
-          return;
-        }
-        var c = parseInt(b.getAttribute('data-c'), 10), i = vybrane6.indexOf(c);
-        if (i > -1) vybrane6.splice(i, 1);
-        else if (vybrane6.length < 6) vybrane6.push(c);
-        else { elNap.textContent = 'Už máte vybráno 6 okruhů. Nejdřív jeden odeberte.'; elNap.classList.add('varovani'); return; }
-        vykresli();
-      });
-    });
     elStart.addEventListener('change', vykresli);
 
     var tlPlan = $('[data-poptat-plan]', p);
     if (tlPlan && form) {
       tlPlan.addEventListener('click', function () {
-        var radky = plan().filter(function (x) { return !x.volno; }).map(function (x) {
-          return MESICE[x.m] + ' (' + x.typ + '): ' + (x.o ? dvojmistne(x.o.c) + ' ' + x.o.nazev : '(okruh doplníme)');
-        });
-        var pg = program(rezim);
-        var hlavicka = pg.zajem + ' – ' + (rezim === 12 ? 'každý měsíc' : 'ob měsíc') + ' (' + pg.slozeni.replace(/\s*\([^)]*\)/g, '') + ', ' + pg.cena + ')';
-        $('textarea[name="plan"]', form).value = hlavicka + ', začátek: ' + MESICE[parseInt(elStart.value, 10) || 0] + '\n' + radky.join('\n');
+        var radky = plan().map(function (x) { return MESICE[x.m] + ': ' + (x.o ? x.o.nazev : '(téma doplníme)'); });
+        $('textarea[name="plan"]', form).value = tlPlan.getAttribute('data-zajem-plan') + ' po cca 4 h, až 25 lidí, začátek: ' + MESICE[parseInt(elStart.value, 10) || 0] + '\n' + radky.join('\n');
         $('.pole-plan', form).hidden = false;
-        $$('input[data-plan]', form).forEach(function (i) { i.checked = i.getAttribute('data-plan') === String(rezim); });
+        $$('input[data-plan]', form).forEach(function (i) { i.checked = true; });
       });
     }
-    $$('[data-rezim-cil]').forEach(function (a) {
-      a.addEventListener('click', function () { rezim = parseInt(a.getAttribute('data-rezim-cil'), 10); vykresli(); });
-    });
     vykresli();
   }
 

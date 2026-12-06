@@ -3,75 +3,91 @@
   {
    "id": "firmy",
    "nazev": "Pro firmy",
-   "pod": "Starter · Advanced · Experience",
-   "uvod": "Tři úrovně, které na sebe navazují. Začněte kurzem Starter, v Advanced si postupy vyzkoušíte naostro a v Experience je udržíte po celý rok.",
+   "pod": "Starter · Advanced · Provozovny",
+   "uvod": "Jednorázová školení Starter a Advanced jsou vhodná pro firmy s jednou provozovnou nebo pro školení na jednom vybraném místě: na centrále, ve výrobní hale nebo v logistickém centru. Pro pobočkové sítě máme školení přímo na provozovnách.",
    "urovne": [
     {
      "kod": "1",
      "uroven": "Vstupní úroveň",
      "nazev": "Starter",
-     "delka": "3 hodiny · kapacita bez omezení",
+     "delka": "3 hodiny · až 25 osob",
      "cena": "45 000 Kč",
      "foto": "workshop-flipchart.jpg",
-     "popis": "Více teorie: popis situací a interaktivní debata o správném postupu.",
+     "popis": "Teorie, praxe i kazuistika. Volíte správné odpovědi a reakce, diskutujete a situace si vyzkoušíte v praxi.",
      "body": [
-      "Základy bezpečnosti i první pomoci",
-      "Principy krizové komunikace a kooperace",
-      "Interaktivní debata o správném postupu",
-      "Certifikát pro firmu i každého účastníka"
+      "Základy situační pozornosti",
+      "Deeskalace",
+      "Principy uteč – schovej se – bojuj",
+      "Základy první pomoci"
      ]
     },
     {
      "kod": "2",
      "uroven": "Druhá úroveň",
      "nazev": "Advanced",
-     "delka": "6 hodin · max. 25 osob",
-     "cena": "75 000 Kč",
+     "delka": "6 hodin · až 25 osob",
+     "cena": "65 000 Kč",
      "foto": "nacvik-kpr.jpg",
-     "popis": "Pouze pro týmy, které už prošly kurzem Starter. Zážitková interaktivní forma.",
+     "popis": "Navazující vzdělávání, teorie, praxe i kazuistika.",
      "body": [
-      "Praktické ukázky",
-      "Simulované scénky",
-      "Nácvik situací",
-      "Certifikát pro firmu i každého účastníka"
+      "Situační pozornost a deeskalace",
+      "Reakce na fyzické napadení a vyhrožování",
+      "Krizová komunikace a rozdělení rolí",
+      "Komunikace s IZS a první pomoc",
+      "Základy sebeobrany"
      ]
     }
    ],
-   "experience": {
-    "kod": "3",
-    "uroven": "Třetí úroveň",
-    "nazev": "Experience",
-    "popis": "Roční program je vhodný pro podniky s pobočkovým provozem, kde jsou zaměstnanci v první linii kontaktu s veřejností. Během roku systematicky proškolíme všechny vaše zaměstnance, zvýšíme jejich pocit bezpečí na provozovně a naučíme je základy bezpečnosti, krizové komunikace, první pomoci, postupy při aktivním útočníkovi, vyhrožování a napadení. Školení kombinuje teorii, praxi i kazuistiku.",
-    "programy": [
-     {
-      "nazev": "BE READY",
-      "tempo": "Ob měsíc · 6 kurzů za rok",
-      "slozeni": "3× Starter (3 h, kapacita bez omezení) + 3× Advanced (6 h, max. 25 osob)",
-      "cena": "388 000 Kč",
-      "zajem": "Roční školení BE READY"
-     },
-     {
-      "nazev": "BE SAFE",
-      "tempo": "Každý měsíc · 12 kurzů za rok",
-      "slozeni": "2× Starter (3 h, kapacita bez omezení) + 10× Advanced (6 h, max. 25 osob)",
-      "cena": "676 000 Kč",
-      "zajem": "Roční školení BE SAFE"
-     }
-    ],
-    "pozn": "Jinou frekvenci, délku kurzů nebo teambuilding naceníme podle počtu zaměstnanců a formy vzdělávání."
-   },
    "kombinace": [
     {
      "nazev": "Starter + Advanced",
-     "cena": "99 000 Kč",
-     "uspora": "ušetříte 21 000 Kč"
+     "cena": "95 000 Kč",
+     "uspora": "ušetříte 15 000 Kč"
     },
     {
      "nazev": "Starter + 2× Advanced",
      "cena": "145 000 Kč",
-     "uspora": "ušetříte 50 000 Kč"
+     "uspora": "ušetříte 30 000 Kč"
     }
-   ]
+   ],
+   "provozovny": {
+    "kod": "3",
+    "uroven": "Pro pobočkové sítě",
+    "nazev": "Školení na provozovnách",
+    "pro": "Vhodné pro pobočkové sítě, hotely, restaurace, zaměstnance na centrálách a dalších provozovnách, kde jsou zaměstnanci v kontaktu s veřejností a jejich znalosti a schopnost správně reagovat jsou zásadní.",
+    "popis": "Témata, obsah i úroveň pokročilosti školení sestavíme podle znalostí a dovedností vašich zaměstnanců, specifik provozoven i oboru podnikání.",
+    "programy": [
+     {
+      "nazev": "BE READY",
+      "tempo": "1× za rok na každé pobočce · 6 hodin",
+      "popis": "Během roku proškolíme zaměstnance každé pobočky v základech bezpečnosti praktickou formou.",
+      "zajem": "Školení na provozovnách · BE READY"
+     },
+     {
+      "nazev": "BE SAFE",
+      "tempo": "2× za rok na každé pobočce · pokaždé 6 hodin",
+      "popis": "Navazující školení: nejdřív základy, ve druhé vlně víc praktických nácviků podle kazuistiky.",
+      "zajem": "Školení na provozovnách · BE SAFE"
+     }
+    ],
+    "pozn": "Ceny nastavujeme individuálně podle počtu zaměstnanců na pobočce, počtu poboček a zvoleného plánu.",
+    "pripady": [
+     {
+      "nazev": "Vzorový případ A",
+      "popis": "10 prodejen po 20 zaměstnancích · BE READY",
+      "puvodni": "450 000 Kč",
+      "cena": "390 000 Kč",
+      "na_osobu": "1 950 Kč za proškolení jednoho zaměstnance"
+     },
+     {
+      "nazev": "Vzorový případ B",
+      "popis": "50 prodejen po 20 zaměstnancích · BE SAFE",
+      "puvodni": "4 950 000 Kč",
+      "cena": "4 650 000 Kč",
+      "na_osobu": "2 325 Kč za jedno proškolení jednoho zaměstnance"
+     }
+    ]
+   }
   },
   {
    "id": "skoly",
