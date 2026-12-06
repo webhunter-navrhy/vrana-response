@@ -1,5 +1,6 @@
 {% extends "_base.html" %}
 {% set titulek = site.titulek %}
+{% set uvod = true %}
 {% block obsah %}
 
 {# 1 ÚVOD #}
@@ -251,39 +252,6 @@
   <script type="application/json" id="okruhy-data">{{ data.okruhy|tojson }}</script>
 </section>
 
-{# 6 PRO KOHO #}
-<section class="prokoho" id="pro-koho">
-  <div class="wrap">
-    <div class="hlava-sekce">
-      <div>
-        <p class="stitek">{{ T("prokoho.stitek") }}</p>
-        <h2>{{ H("prokoho.nadpis") }}</h2>
-      </div>
-      <p>{{ T("prokoho.text") }}</p>
-    </div>
-    <div class="zalozky" role="tablist" aria-label="Typ instituce">
-      {% for i in data.instituce %}<button type="button" role="tab" id="tab-{{ loop.index }}" aria-controls="panel-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}" {% if not loop.first %}tabindex="-1"{% endif %}>{{ i.nazev }}</button>{% endfor %}
-    </div>
-    <div class="zalozky-obsah">
-      <figure class="prokoho-foto">{{ F('prokoho.foto', '(min-width: 980px) 34vw, 100vw') }}</figure>
-      {% for i in data.instituce %}
-      <div class="panel" role="tabpanel" id="panel-{{ loop.index }}" aria-labelledby="tab-{{ loop.index }}" {% if not loop.first %}hidden{% endif %}>
-        <h3>{{ i.nazev }}</h3>
-        <p class="panel-uvod">{{ i.uvod }}</p>
-        {% for s in i.skupiny %}
-        <div class="panel-skupina">
-          {% if s.nadpis %}<h4>{{ s.nadpis }}</h4>{% endif %}
-          <ul>{% for x in s.body %}<li>{{ x }}</li>{% endfor %}</ul>
-        </div>
-        {% endfor %}
-        {% for p in i.pozn %}<p class="panel-pozn">{{ p }}</p>{% endfor %}
-      </div>
-      {% endfor %}
-    </div>
-    </div>
-  </div>
-</section>
-
 {# 7 JAK KURZ PROBÍHÁ #}
 <section class="prubeh" id="prubeh">
   <div class="wrap prubeh-mrizka">
@@ -330,33 +298,6 @@
 </section>
 {% endif %}
 
-{# 9 TÉMATA #}
-<section class="temata" id="temata">
-  <div class="wrap temata-mrizka">
-    <div class="temata-strana">
-      <p class="stitek">{{ T("temata.stitek") }}</p>
-      <h2>{{ H("temata.nadpis") }}</h2>
-      <p>{{ T("temata.text") }}</p>
-      <figure class="temata-foto">{{ F('temata.foto', '(min-width: 980px) 30vw, 100vw') }}</figure>
-    </div>
-    <div class="akordeon">
-      {% for t in data.temata %}
-      <details>
-        <summary><span class="t-c">{{ '%02d'|format(t.c) }}</span><span class="t-n">{{ t.nazev }}</span><i aria-hidden="true"></i></summary>
-        <div class="t-obsah">
-          {% for u in t.uvod %}<p>{{ u }}</p>{% endfor %}
-          {% for s in t.skupiny %}
-          {% if s.nadpis %}<h4>{{ s.nadpis }}</h4>{% endif %}
-          <ul>{% for x in s.body %}<li>{{ x }}</li>{% endfor %}</ul>
-          {% endfor %}
-          {% for p in t.pozn %}<p class="t-pozn">{{ p }}</p>{% endfor %}
-        </div>
-      </details>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
 {# 10 DANIEL #}
 <section class="daniel" id="daniel">
   <img class="daniel-vojak" src="{{ base }}img/vojak-svetly.svg" alt="" width="1083" height="1452" loading="lazy">
@@ -375,26 +316,6 @@
   </div>
 </section>
 
-{# 11 POPTÁVKA #}
-<section class="poptavka" id="poptavka">
-  <div class="wrap poptavka-mrizka">
-    <div class="poptavka-karta">
-      <p class="stitek">{{ T("poptavka.stitek") }}</p>
-      <h2>{{ H("poptavka.nadpis") }}</h2>
-      <p>{{ T("poptavka.text") }}</p>
-      <div class="vizitka">
-        {{ F('poptavka.foto', '96px', cls='vizitka-foto') }}
-        <div>
-          <p><b>{{ T("poptavka.jmeno") }}</b><br>{{ T("poptavka.role") }}</p>
-          <p><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a><br><a href="tel:{{ site.kontakt.telefon|replace(' ', '') }}">{{ site.kontakt.telefon }}</a></p>
-        </div>
-      </div>
-      <img class="poptavka-sipka" src="{{ base }}img/sipka-dolu.webp" alt="" width="427" height="600">
-    </div>
-    <div class="poptavka-form">
-      {% include "_formular.html" %}
-    </div>
-  </div>
-</section>
+{% include "_poptavka.html" %}
 
 {% endblock %}

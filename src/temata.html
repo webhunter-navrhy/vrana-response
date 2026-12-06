@@ -1,0 +1,33 @@
+{% extends "_base.html" %}
+{% set titulek = 'Témata – ' ~ site.nazev %}
+{% set cesta = 'temata/' %}
+{% set popis = 'Krizové situace, které na workshopech Vrána Response trénujeme – přehled všech témat.' %}
+{% block obsah %}
+<section class="podstranka temata" id="temata">
+  <div class="wrap temata-mrizka">
+    <div class="temata-strana">
+      <p class="stitek">{{ T("temata.stitek") }}</p>
+      <h1>{{ H("temata.nadpis") }}</h1>
+      <p>{{ T("temata.text") }}</p>
+      <figure class="temata-foto">{{ F('temata.foto', '(min-width: 980px) 30vw, 100vw') }}</figure>
+    </div>
+    <div class="akordeon">
+      {% for t in data.temata %}
+      <details>
+        <summary><span class="t-c">{{ '%02d'|format(t.c) }}</span><span class="t-n">{{ t.nazev }}</span><i aria-hidden="true"></i></summary>
+        <div class="t-obsah">
+          {% for u in t.uvod %}<p>{{ u }}</p>{% endfor %}
+          {% for s in t.skupiny %}
+          {% if s.nadpis %}<h4>{{ s.nadpis }}</h4>{% endif %}
+          <ul>{% for x in s.body %}<li>{{ x }}</li>{% endfor %}</ul>
+          {% endfor %}
+          {% for p in t.pozn %}<p class="t-pozn">{{ p }}</p>{% endfor %}
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "_poptavka.html" %}
+{% endblock %}

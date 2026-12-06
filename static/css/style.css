@@ -139,7 +139,8 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.2; letter-spacing: -
 .menu { display: flex; gap: clamp(.9rem, 1.8vw, 1.8rem); margin-left: auto; }
 .menu a { text-decoration: none; font-weight: 550; font-size: .96rem; padding: .4rem 0; position: relative; }
 .menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--modra); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
-.menu a:hover::after { transform: scaleX(1); }
+.menu a:hover::after, .menu a[aria-current="page"]::after { transform: scaleX(1); }
+.podstranka h1 { font-size: var(--h2); }
 .menu-tl { display: none; }
 
 /* ---------- 1 úvod ---------- */
@@ -416,6 +417,9 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.2; letter-spacing: -
 
 /* ---------- 8 gryfix ---------- */
 .gryfix { padding: var(--sekce) 0 0; }
+/* sousední světlé panely (od 6. 12. bez Pro koho a Témat na úvodu) */
+.rocni + .prubeh, .prubeh + .daniel { margin-top: clamp(8px, 1.2vw, 16px); }
+.gryfix + .daniel { margin-top: var(--sekce); }
 .gryfix-panel { display: grid; grid-template-columns: 1fr 1fr; background: var(--nebe); color: var(--navy); border-radius: var(--r-xl); overflow: hidden; }
 .gryfix-foto img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; }
 .gryfix-text { padding: clamp(28px, 4.4vw, 64px); display: grid; align-content: center; gap: 1.2rem; }
@@ -428,7 +432,7 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.2; letter-spacing: -
 .temata { padding: var(--sekce) 0; }
 .temata-mrizka { display: grid; grid-template-columns: .85fr 1.4fr; gap: clamp(32px, 5vw, 88px); align-items: start; }
 .temata-strana { position: sticky; top: 100px; }
-.temata-strana h2 { margin-bottom: 1.2rem; }
+.temata-strana h2, .temata-strana h1 { margin-bottom: 1.2rem; }
 .temata-strana > p:not(.stitek) { color: var(--text-sv); margin-bottom: 1.8rem; max-width: 36ch; }
 .temata-foto img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; border-radius: var(--r-xl); }
 .akordeon { border-top: 1px solid var(--linka-sv); }

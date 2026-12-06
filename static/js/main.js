@@ -49,7 +49,7 @@
         li.className = 'mesic' + (x.o ? '' : ' mesic-prazdny');
         li.style.animationDelay = (idx * 25) + 'ms';
         var m = document.createElement('span'); m.className = 'mesic-m'; m.textContent = MESICE[x.m];
-        var sm = document.createElement('small'); sm.textContent = x.kurz + '. školení · cca 4 h'; m.appendChild(sm);
+        var sm = document.createElement('small'); sm.textContent = x.kurz + '. školení · 4 h'; m.appendChild(sm);
         var n = document.createElement('span'); n.className = 'mesic-n'; n.textContent = x.o ? x.o.nazev : 'Téma doplníme';
         li.appendChild(m); li.appendChild(n);
         if (x.o) { var c = document.createElement('span'); c.className = 'mesic-c'; c.textContent = dvojmistne(x.o.c); li.appendChild(c); }
@@ -62,7 +62,7 @@
     if (tlPlan && form) {
       tlPlan.addEventListener('click', function () {
         var radky = plan().map(function (x) { return MESICE[x.m] + ': ' + (x.o ? x.o.nazev : '(téma doplníme)'); });
-        $('textarea[name="plan"]', form).value = tlPlan.getAttribute('data-zajem-plan') + ' po cca 4 h, až 25 lidí, začátek: ' + MESICE[parseInt(elStart.value, 10) || 0] + '\n' + radky.join('\n');
+        $('textarea[name="plan"]', form).value = tlPlan.getAttribute('data-zajem-plan') + ' po 4 h, až 25 lidí, začátek: ' + MESICE[parseInt(elStart.value, 10) || 0] + '\n' + radky.join('\n');
         $('.pole-plan', form).hidden = false;
         $$('input[data-plan]', form).forEach(function (i) { i.checked = true; });
       });

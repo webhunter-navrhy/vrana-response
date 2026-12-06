@@ -1,0 +1,21 @@
+{# 11 POPTÁVKA #}
+<section class="poptavka" id="poptavka">
+  <div class="wrap poptavka-mrizka">
+    <div class="poptavka-karta">
+      <p class="stitek">{{ T("poptavka.stitek") }}</p>
+      <h2>{{ H("poptavka.nadpis") }}</h2>
+      <p>{{ T("poptavka.text") }}</p>
+      <div class="vizitka">
+        {{ F('poptavka.foto', '96px', cls='vizitka-foto') }}
+        <div>
+          <p><b>{{ T("poptavka.jmeno") }}</b><br>{{ T("poptavka.role") }}</p>
+          <p><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a><br><a href="tel:{{ site.kontakt.telefon|replace(' ', '') }}">{{ site.kontakt.telefon }}</a></p>
+        </div>
+      </div>
+      <img class="poptavka-sipka" src="{{ base }}img/sipka-dolu.webp" alt="" width="427" height="600">
+    </div>
+    <div class="poptavka-form">
+      {% include "_formular.html" %}
+    </div>
+  </div>
+</section>

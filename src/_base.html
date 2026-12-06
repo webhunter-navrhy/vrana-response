@@ -27,12 +27,13 @@
 {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
 </head>
 <body>
+{% macro odkaz(h) %}{% if h.startswith('#') %}{{ h if uvod is defined else url('') ~ h }}{% elif h.startswith('http') or h.startswith('/') %}{{ h }}{% else %}{{ url(h) }}{% endif %}{% endmacro %}
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 <header class="hlavicka">
   <div class="hlavicka-pruh">
     <a href="{{ url('') }}" class="logo" aria-label="{{ site.nazev }} – úvod"><img src="{{ base }}img/orlice-navy.svg" alt="" width="809" height="372"><span class="logo-nazev">Vrána Response</span></a>
     <nav class="menu" id="menu" aria-label="Hlavní">
-      {% for n in site.nav %}<a href="{{ n.href }}">{{ n.text }}</a>{% endfor %}
+      {% for n in site.nav %}<a href="{{ odkaz(n.href) }}"{% if cesta and n.href == cesta %} aria-current="page"{% endif %}>{{ n.text }}</a>{% endfor %}
     </nav>
     <a class="tl tl-mini" href="#poptavka"><span>Poptat kurz</span><i aria-hidden="true"></i></a>
     <button class="menu-tl" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
@@ -52,7 +53,7 @@
       </div>
       <img src="{{ base }}img/orlice.svg" alt="" width="809" height="372" class="paticka-logo" loading="lazy">
       <nav class="paticka-menu" aria-label="Patička">
-        {% for n in site.nav %}<a href="{{ n.href }}">{{ n.text }}</a>{% endfor %}
+        {% for n in site.nav %}<a href="{{ odkaz(n.href) }}"{% if cesta and n.href == cesta %} aria-current="page"{% endif %}>{{ n.text }}</a>{% endfor %}
       </nav>
     </div>
     <div class="paticka-spodek">
