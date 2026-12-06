@@ -76,16 +76,16 @@
      {
       "nazev": "Vzorový případ A",
       "popis": "10 prodejen po 20 zaměstnancích · BE READY",
-      "puvodni": "450 000 Kč",
-      "cena": "390 000 Kč",
-      "na_osobu": "1 950 Kč za proškolení jednoho zaměstnance"
+      "puvodni": "650 000 Kč",
+      "cena": "450 000 Kč",
+      "na_osobu": "2 250 Kč za proškolení jednoho zaměstnance"
      },
      {
       "nazev": "Vzorový případ B",
       "popis": "50 prodejen po 20 zaměstnancích · BE SAFE",
-      "puvodni": "4 950 000 Kč",
-      "cena": "4 650 000 Kč",
-      "na_osobu": "2 325 Kč za dvě proškolení jednoho zaměstnance, 1 163 Kč za jedno školení"
+      "puvodni": "4 500 000 Kč",
+      "cena": "3 900 000 Kč",
+      "na_osobu": "975 Kč za dvě proškolení jednoho zaměstnance, 1 163 Kč za jedno školení"
      }
     ]
    }
