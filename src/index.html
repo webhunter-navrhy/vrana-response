@@ -118,6 +118,9 @@
         </article>
         {% endfor %}
         <article class="balicek balicek-hlavni balicek-komb">
+          {% if v.kombinace_foto %}<figure class="balicek-foto">
+            {{ img(v.kombinace_foto, "Nácvik první pomoci při školení", "(min-width: 980px) 31vw, 100vw") }}
+          </figure>{% endif %}
           <div class="balicek-telo">
             <p class="balicek-uroven">1 + 2</p>
             <h3>{{ T("kurzy.komb_nadpis") }}</h3>

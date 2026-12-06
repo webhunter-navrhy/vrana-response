@@ -440,6 +440,7 @@ function vKurzy(arg) {
   }
   if (v.kombinace) {
     parts.push(card('Výhodné kombinace', 'Karta vpravo vedle úrovní. Nadpis a text karty upravíte v Textech (Kurzy).',
+      photoOf(v, 'kombinace_foto', 'Fotka karty', 'kombinace'),
       fList(v.kombinace, {
         title: (k) => k.nazev, sub: (k) => [k.cena, k.uspora].filter(Boolean).join(' · '), addLabel: 'Přidat kombinaci',
         make: () => ({ nazev: '', cena: '', uspora: '' }),
