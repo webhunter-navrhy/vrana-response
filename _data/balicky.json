@@ -41,16 +41,36 @@
     "kod": "3",
     "uroven": "Třetí úroveň",
     "nazev": "Experience",
-    "popis": "Roční školení, které jde skutečně do hloubky, nebo bezpečnost formou zážitkového teambuildingu.",
+    "popis": "Roční program je vhodný pro podniky s pobočkovým provozem, kde jsou zaměstnanci v první linii kontaktu s veřejností. Během roku systematicky proškolíme všechny vaše zaměstnance, zvýšíme jejich pocit bezpečí na provozovně a naučíme je základy bezpečnosti, krizové komunikace, první pomoci, postupy při aktivním útočníkovi, vyhrožování a napadení. Školení kombinuje teorii, praxi i kazuistiku.",
     "programy": [
-     { "nazev": "BE READY", "tempo": "Ob měsíc · 6 kurzů za rok", "slozeni": "3× Starter (3 h, kapacita bez omezení) + 3× Advanced (6 h, max. 25 osob)", "cena": "388 000 Kč", "zajem": "Roční školení BE READY" },
-     { "nazev": "BE SAFE", "tempo": "Každý měsíc · 12 kurzů za rok", "slozeni": "2× Starter (3 h, kapacita bez omezení) + 10× Advanced (6 h, max. 25 osob)", "cena": "676 000 Kč", "zajem": "Roční školení BE SAFE" }
+     {
+      "nazev": "BE READY",
+      "tempo": "Ob měsíc · 6 kurzů za rok",
+      "slozeni": "3× Starter (3 h, kapacita bez omezení) + 3× Advanced (6 h, max. 25 osob)",
+      "cena": "388 000 Kč",
+      "zajem": "Roční školení BE READY"
+     },
+     {
+      "nazev": "BE SAFE",
+      "tempo": "Každý měsíc · 12 kurzů za rok",
+      "slozeni": "2× Starter (3 h, kapacita bez omezení) + 10× Advanced (6 h, max. 25 osob)",
+      "cena": "676 000 Kč",
+      "zajem": "Roční školení BE SAFE"
+     }
     ],
     "pozn": "Jinou frekvenci, délku kurzů nebo teambuilding naceníme podle počtu zaměstnanců a formy vzdělávání."
    },
    "kombinace": [
-    { "nazev": "Starter + Advanced", "cena": "99 000 Kč", "uspora": "ušetříte 21 000 Kč" },
-    { "nazev": "Starter + 2× Advanced", "cena": "145 000 Kč", "uspora": "ušetříte 50 000 Kč" }
+    {
+     "nazev": "Starter + Advanced",
+     "cena": "99 000 Kč",
+     "uspora": "ušetříte 21 000 Kč"
+    },
+    {
+     "nazev": "Starter + 2× Advanced",
+     "cena": "145 000 Kč",
+     "uspora": "ušetříte 50 000 Kč"
+    }
    ]
   },
   {
@@ -69,8 +89,16 @@
      "Program podle prostor a provozu vaší školy"
     ],
     "ceny": [
-     { "nazev": "1 kurz", "cena": "1 400 Kč", "jednotka": "za osobu" },
-     { "nazev": "2 kurzy", "cena": "1 100 Kč", "jednotka": "za osobu a kurz" }
+     {
+      "nazev": "1 kurz",
+      "cena": "1 400 Kč",
+      "jednotka": "za osobu"
+     },
+     {
+      "nazev": "2 kurzy",
+      "cena": "1 100 Kč",
+      "jednotka": "za osobu a kurz"
+     }
     ]
    }
   },
@@ -90,8 +118,16 @@
      "Program podle prostor a provozu vašeho úřadu"
     ],
     "ceny": [
-     { "nazev": "1 kurz", "cena": "1 500 Kč", "jednotka": "za osobu" },
-     { "nazev": "2 kurzy", "cena": "1 200 Kč", "jednotka": "za osobu a kurz" }
+     {
+      "nazev": "1 kurz",
+      "cena": "1 500 Kč",
+      "jednotka": "za osobu"
+     },
+     {
+      "nazev": "2 kurzy",
+      "cena": "1 200 Kč",
+      "jednotka": "za osobu a kurz"
+     }
     ]
    }
   }
