@@ -496,7 +496,7 @@ function vKurzy(arg) {
 /* ---------------------------------------------------------------- roční program */
 const MES = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];
 function vOkruhy() {
-  view('Roční program', 'Dvanáct témat ročního programu: jedno téma na každý měsíc (školení cca 4 hodiny). Cenu a texty sekce upravíte v Textech.',
+  view('Roční program', 'Dvanáct témat ročního programu: jedno téma na každý měsíc (školení 4 hodiny). Cenu a texty sekce upravíte v Textech.',
     ...S.D.okruhy.map((o, i) => card(`${i + 1}. ${MES[i] || ''}`.trim(), null, fText(o, 'nazev', 'Téma'), fText(o, 'popis', 'Popis', { multi: true, rows: 2 }))));
 }
 
