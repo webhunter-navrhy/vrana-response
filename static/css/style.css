@@ -294,6 +294,8 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.2; letter-spacing: -
 /* školení na provozovnách = široká karta pod řadou */
 .provozovny { margin-top: clamp(12px, 1.4vw, 20px); display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 2.25fr); background: var(--panel); color: var(--navy); border-radius: var(--r-xl); overflow: hidden; }
 .provozovny .balicek-deska { aspect-ratio: auto; min-height: 100%; }
+.provozovny .balicek-deska { align-items: flex-start; padding-top: calc(14px + 52px + clamp(16px, 1.6vw, 24px)); }
+.provozovny .balicek-deska::before { width: 250%; left: 50%; top: 52%; bottom: auto; opacity: .22; transform: translate(-50%, -50%) rotate(-58deg); }
 .provozovny-telo { padding: clamp(20px, 2.4vw, 36px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); align-items: start; }
 .provozovny-uvod { display: grid; gap: .75rem; }
 .provozovny-uvod > p.balicek-uroven { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--modra-t); margin-bottom: -.35rem; }
@@ -559,6 +561,7 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.2; letter-spacing: -
   .komb-seznam { grid-template-columns: 1fr 1fr; }
   .provozovny { grid-template-columns: 1fr; }
   .provozovny .balicek-deska { min-height: 0; aspect-ratio: 16 / 6; }
+  .provozovny .balicek-deska::before { width: 78%; left: 62%; top: 54%; transform: translate(-50%, -50%) rotate(-8deg); }
   .plan-mesice { grid-auto-rows: auto; }
   .plan-mesice { grid-template-columns: repeat(4, 1fr); }
   .okruhy-detail ol { grid-template-columns: 1fr 1fr; }
@@ -583,6 +586,7 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.2; letter-spacing: -
   .provozovny-telo { grid-template-columns: 1fr; }
   .pripady { grid-template-columns: 1fr; }
   .provozovny .balicek-deska { aspect-ratio: 16 / 8; }
+  .provozovny .balicek-deska::before { width: 125%; left: 58%; top: 58%; }
   .provozovny .balicek-pata .tl { width: 100%; justify-content: space-between; }
   .plan-fakta li { flex: 1 1 auto; }
   .plan-mesice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
