@@ -1,36 +1,5 @@
 [
  {
-  "nazev": "Školy a školská zařízení",
-  "uvod": "Programy pro pedagogické i nepedagogické zaměstnance a vedení škol. Dva hlavní pilíře tvoří prevence násilného jednání a praktická reakce na násilný incident.",
-  "skupiny": [
-   {
-    "nadpis": "Prevence a včasné zachycení obav",
-    "body": [
-     "Cesta k násilí: jak se může vyvíjet násilný záměr a jaké pozorovatelné projevy ho mohou doprovázet",
-     "Varovné chování žáka, studenta i dospělého — obsah výhrůžek, změny a vývoj jednání, projevy možné přípravy útoku",
-     "Posuzování informací v souvislostech, bez profilování podle vzhledu, diagnózy nebo mechanického sčítání znaků",
-     "Rozlišení obecné obavy, konkrétní hrozby a bezprostředního nebezpečí",
-     "Zaznamenání a předávání informací: co má zaměstnanec zachytit, komu to sdělit a kdy kontaktovat policii"
-    ]
-   },
-   {
-    "nadpis": "Připravenost na první minuty incidentu",
-    "body": [
-     "Reakce na aktivního útočníka se střelnou nebo jinou zbraní",
-     "Rozhodování podle principů Utíkej–Schovej se–Bojuj",
-     "Možnosti bezpečného odchodu, ukrytí, uzamčení a barikádování v konkrétní škole",
-     "Varování, komunikace mezi zaměstnanci a přivolání IZS",
-     "Jednoduché pokyny a vedení žáků zaměstnanci při krizové situaci",
-     "Kontrola masivního krvácení"
-    ]
-   }
-  ],
-  "pozn": [
-   "Podle potřeb lze přidat kontakt s agresivním rodičem či návštěvníkem, bezpečnost vstupu do školy a praktické prověření vybraných postupů. Součástí rozšířeného programu může být výstup pro vedení s konkrétními doporučeními a prioritami.",
-   "Školím dospělé zaměstnance. Žáky přímo neškolím a nácviky s dětmi nedělám. Informace dětem následně předává pedagog nebo příslušný specialista, který je zná a dokáže obsah přizpůsobit jejich věku a potřebám."
-  ]
- },
- {
   "nazev": "Firmy a podniková pracoviště",
   "uvod": "Firemní nabídka může zahrnovat odbornou přípravu na násilný incident, bezpečnost zaměstnanců při každodenní práci i praktická témata využitelná mimo zaměstnání. Zážitkový týmový program je další možnost, nikoli náhrada odborného bezpečnostního školení.",
   "skupiny": [
@@ -69,6 +38,37 @@
   ],
   "pozn": [
    "Konkrétní obsah se vybírá podle provozu a potřeb firmy. Jiný důraz bude mít kancelářský tým, recepce, provozní zaměstnanci nebo vedení."
+  ]
+ },
+ {
+  "nazev": "Školy a školská zařízení",
+  "uvod": "Programy pro pedagogické i nepedagogické zaměstnance a vedení škol. Dva hlavní pilíře tvoří prevence násilného jednání a praktická reakce na násilný incident.",
+  "skupiny": [
+   {
+    "nadpis": "Prevence a včasné zachycení obav",
+    "body": [
+     "Cesta k násilí: jak se může vyvíjet násilný záměr a jaké pozorovatelné projevy ho mohou doprovázet",
+     "Varovné chování žáka, studenta i dospělého — obsah výhrůžek, změny a vývoj jednání, projevy možné přípravy útoku",
+     "Posuzování informací v souvislostech, bez profilování podle vzhledu, diagnózy nebo mechanického sčítání znaků",
+     "Rozlišení obecné obavy, konkrétní hrozby a bezprostředního nebezpečí",
+     "Zaznamenání a předávání informací: co má zaměstnanec zachytit, komu to sdělit a kdy kontaktovat policii"
+    ]
+   },
+   {
+    "nadpis": "Připravenost na první minuty incidentu",
+    "body": [
+     "Reakce na aktivního útočníka se střelnou nebo jinou zbraní",
+     "Rozhodování podle principů Utíkej–Schovej se–Bojuj",
+     "Možnosti bezpečného odchodu, ukrytí, uzamčení a barikádování v konkrétní škole",
+     "Varování, komunikace mezi zaměstnanci a přivolání IZS",
+     "Jednoduché pokyny a vedení žáků zaměstnanci při krizové situaci",
+     "Kontrola masivního krvácení"
+    ]
+   }
+  ],
+  "pozn": [
+   "Podle potřeb lze přidat kontakt s agresivním rodičem či návštěvníkem, bezpečnost vstupu do školy a praktické prověření vybraných postupů. Součástí rozšířeného programu může být výstup pro vedení s konkrétními doporučeními a prioritami.",
+   "Školím dospělé zaměstnance. Žáky přímo neškolím a nácviky s dětmi nedělám. Informace dětem následně předává pedagog nebo příslušný specialista, který je zná a dokáže obsah přizpůsobit jejich věku a potřebám."
   ]
  },
  {
