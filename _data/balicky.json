@@ -62,13 +62,15 @@
       "nazev": "BE READY",
       "tempo": "1× za rok na každé pobočce · 6 hodin",
       "popis": "Během roku proškolíme zaměstnance každé pobočky v základech bezpečnosti praktickou formou.",
-      "zajem": "Školení na provozovnách · BE READY"
+      "zajem": "Školení na provozovnách · BE READY",
+      "zvyraznit": false
      },
      {
       "nazev": "BE SAFE",
       "tempo": "2× za rok na každé pobočce · pokaždé 6 hodin",
       "popis": "Navazující školení: nejdřív základy, ve druhé vlně víc praktických nácviků podle kazuistiky.",
-      "zajem": "Školení na provozovnách · BE SAFE"
+      "zajem": "Školení na provozovnách · BE SAFE",
+      "zvyraznit": true
      }
     ],
     "pozn": "Ceny nastavujeme individuálně podle počtu zaměstnanců na pobočce, počtu poboček a zvoleného plánu.",

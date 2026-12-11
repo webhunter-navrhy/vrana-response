@@ -154,7 +154,7 @@
           </div>
           <div class="rocni-programy">
             {% for r in e.programy %}
-            <a class="rp" href="#poptavka" data-zajem="{{ r.zajem }}">
+            <a class="rp{% if r.zvyraznit %} rp-zvyraznit{% endif %}" href="#poptavka" data-zajem="{{ r.zajem }}">
               <span class="rp-hlava"><b>{{ r.nazev }}</b></span>
               <span class="rp-tempo">{{ r.tempo }}</span>
               <span class="rp-slozeni">{{ r.popis }}</span>

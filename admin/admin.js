@@ -457,11 +457,12 @@ function vKurzy(arg) {
       H3('Programy'),
       fList(e.programy, {
         title: (p) => p.nazev, sub: (p) => p.tempo, addLabel: 'Přidat program',
-        make: () => ({ nazev: '', tempo: '', popis: '', zajem: '' }),
+        make: () => ({ nazev: '', tempo: '', popis: '', zajem: '', zvyraznit: false }),
         body: (p, el, refresh) => el.append(
           fText(p, 'nazev', 'Název programu', { on: () => { p.zajem = 'Školení na provozovnách · ' + p.nazev; refresh(); } }),
           fText(p, 'tempo', 'Rozsah (např. 1× za rok na každé pobočce · 6 hodin)', { on: refresh }),
-          fText(p, 'popis', 'Popis', { multi: true, rows: 2 })),
+          fText(p, 'popis', 'Popis', { multi: true, rows: 2 }),
+          fCheck(p, 'zvyraznit', 'Zvýraznit zeleně')),
       }),
       fText(e, 'pozn', 'Poznámka k cenám', { multi: true, rows: 2 }),
       H3('Vzorové případy'),
